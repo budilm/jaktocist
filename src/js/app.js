@@ -38,9 +38,12 @@
   }
 
   function renderSelector(){
+    var nq=nameTokens();
     selectorEl.innerHTML=ORDER.map(function(k){
       var p=PERSONS[k];var on=sel.indexOf(k)>-1;
-      return '<button class="chip" data-person="'+k+'" aria-pressed="'+on+'"><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</button>';
+      /* hledání jména skryje neshodná jména, vybraná zůstanou vždy vidět */
+      var hide=nq.length&&!on&&!nameMatch(k,nq,true);
+      return '<button class="chip" data-person="'+k+'" aria-pressed="'+on+'"'+(hide?' hidden':'')+'><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</button>';
     }).join('')
     +(sel.length?'<button class="chip-clear" type="button" title="Odznačit všechny osobnosti"><span class="x" aria-hidden="true">×</span>Zrušit výběr</button>':'');
   }
@@ -183,6 +186,7 @@
   var qEl=document.getElementById('q');
   var chip=document.getElementById('fltchip');
   var note=document.getElementById('fltnote');
+  var nameHint=document.getElementById('nameHint');
   var IDX=null, flt=null, baseCache={};
 
   /* normalizace zachovávající délku (diakritika pryč, indexy sedí) */
@@ -262,25 +266,31 @@
     return n;
   }
 
-  function applyFilter(){
-    var raw=qEl.value.trim();
-    if(raw.length<2){clearFilter(true);return;}
+  /* výsledek dotazu bez zásahu do osy – sdílí ho filtr i náhled před Enterem */
+  function topicResult(raw){
     buildIndex();
     var qs=toks(raw);
-    if(!qs.length){clearFilter(true);return;}
     var ids={},people={},nEv=0;
-    IDX.forEach(function(d){
+    if(qs.length)IDX.forEach(function(d){
       if(!matches(d,qs))return;
       ids[d.id]=1;nEv++;
       d.w.forEach(function(k){if(ORDER.indexOf(k)>-1)people[k]=1;});
     });
-    var ps=ORDER.filter(function(k){return people[k];});
+    return {qs:qs,ids:ids,nEv:nEv,ps:ORDER.filter(function(k){return people[k];})};
+  }
+
+  function applyFilter(){
+    var raw=qEl.value.trim();
+    if(raw.length<2){clearFilter(true);return;}
+    var r=topicResult(raw);
+    if(!r.qs.length){clearFilter(true);return;}
+    var qs=r.qs,ids=r.ids,nEv=r.nEv,ps=r.ps;
     if(!ps.length){
-      note.textContent='Nic nenalezeno';note.hidden=false;
-      setTimeout(function(){note.hidden=true;},2600);
+      note.className='fltnote';note.textContent='Nic nenalezeno';note.hidden=false;syncLegend();
+      setTimeout(function(){note.hidden=true;syncLegend();},2600);
       return;
     }
-    note.hidden=true;
+    note.hidden=true;nameHint.hidden=true;
     flt={q:raw,qs:qs,ids:ids,nEv:nEv,nP:ps.length};
     sel=ps;
     renderSelector();render();
@@ -304,15 +314,56 @@
 
   /* zrušení filtru ponechá výběr osobností beze změny */
   function clearFilter(silent){
-    if(!flt){chip.hidden=true;if(!silent)qEl.value='';return;}
-    flt=null;chip.hidden=true;
     if(!silent)qEl.value='';
+    preview();
+    if(!flt){chip.hidden=true;return;}
+    flt=null;chip.hidden=true;
     render();
   }
 
+  /* ---------- náhled před Enterem a nabídka osobnosti ----------
+     Při psaní se ukáže, co Enter udělá („Enter: 12 událostí · 5 osobností“).
+     Vypadá-li dotaz jako jméno dosud nevybrané osobnosti, nabídne se i její výběr –
+     hledání tématu tím jménem ale funguje dál. */
+  var pvTimer=null;
+  function preview(){
+    clearTimeout(pvTimer);
+    var raw=qEl.value.trim();
+    drawNameHint(raw);
+    if(raw.length<2||(flt&&raw===flt.q)){note.hidden=true;syncLegend();return;}
+    var r=topicResult(raw);
+    if(!r.qs.length){note.hidden=true;syncLegend();return;}
+    note.className=r.nEv?'fltnote pv':'fltnote';
+    note.textContent=r.nEv
+      ?'Enter: '+r.nEv+' '+plural(r.nEv,'událost','události','událostí')
+        +' · '+r.ps.length+' '+plural(r.ps.length,'osobnost','osobnosti','osobností')
+      :'Nic nenalezeno';
+    note.hidden=false;syncLegend();
+  }
+  function drawNameHint(raw){
+    var qs=nameTokens(raw),ks=[];
+    /* jen zjevná jména: 1–3 slova, každé aspoň 3 znaky, nejvýš tři shody */
+    if(qs.length&&qs.length<4&&qs.every(function(q){return q.length>2;}))
+      ks=ORDER.filter(function(k){return sel.indexOf(k)<0&&nameMatch(k,qs,false);});
+    if(!ks.length||ks.length>3){nameHint.hidden=true;nameHint.innerHTML='';return;}
+    nameHint.innerHTML='Osobnost:'+ks.map(function(k){
+      return '<button type="button" data-person="'+k+'" title="Přidat do výběru"><span class="dot" style="background:'
+        +PERSONS[k].color+'"></span>'+PERSONS[k].name+'</button>';
+    }).join('');
+    nameHint.hidden=false;
+  }
+  nameHint.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var k=b.getAttribute('data-person');
+    if(sel.indexOf(k)<0)sel.push(k);
+    qEl.value='';
+    selectionChanged();
+  });
+
   qEl.addEventListener('focus',function(){if(!IDX)setTimeout(buildIndex,0);});
+  qEl.addEventListener('input',function(){clearTimeout(pvTimer);pvTimer=setTimeout(preview,140);});
   qEl.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+    if(e.key==='Enter'){e.preventDefault();clearTimeout(pvTimer);applyFilter();}
     else if(e.key==='Escape'){e.preventDefault();qEl.value='';clearFilter(true);qEl.blur();}
   });
   qEl.addEventListener('search',function(){if(!qEl.value.trim())clearFilter(true);});
@@ -379,6 +430,58 @@
     wTimer=setTimeout(function(){applyWidth(selPersons().length);syncLegend();},150);
   });
 
+  /* ruční změna výběru (tlačítko, hledání jména, nabídka v liště) ruší filtr tématu;
+     vybrané osobnosti zůstanou */
+  function selectionChanged(){
+    if(flt){flt=null;chip.hidden=true;qEl.value='';}
+    preview();
+    renderSelector();render();drawNameNote();
+  }
+
+  /* ================= HLEDÁNÍ OSOBNOSTI =================
+     Pole nad tlačítky se jmény skrývá neshodná jména (vybraná zůstávají vidět).
+     Každé slovo dotazu musí být začátkem slova ve jméně nebo ve stručné dráze
+     (arc), bez ohledu na diakritiku – „premiér“ najde všechny premiéry. */
+  var nameEl=document.getElementById('nameQ');
+  var nameNote=document.getElementById('nameNote');
+  function nameTokens(x){
+    return norm(x===undefined?nameEl.value:x).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function nameMatch(k,qs,withArc){
+    var p=PERSONS[k];
+    var ws=norm(p.name+(withArc?' '+p.arc:'')).split(/[^a-z0-9]+/);
+    return qs.every(function(q){return ws.some(function(w){return w.indexOf(q)===0;});});
+  }
+  /* Enter vybere první shodu, která ještě vybraná není */
+  function nameNext(){
+    var qs=nameTokens();if(!qs.length)return null;
+    var ks=ORDER.filter(function(k){return sel.indexOf(k)<0&&nameMatch(k,qs,true);});
+    return ks.length?ks[0]:null;
+  }
+  function drawNameNote(){
+    var qs=nameTokens();
+    if(!qs.length){nameNote.textContent='';nameNote.className='namenote';return;}
+    var n=ORDER.filter(function(k){return nameMatch(k,qs,true);}).length,nx=nameNext();
+    nameNote.className='namenote'+(n?'':' none');
+    nameNote.textContent=!n?'Nic nenalezeno'
+      :n+' '+plural(n,'shoda','shody','shod')+(nx?' · Enter přidá: '+PERSONS[nx].name:' · vše už vybráno');
+  }
+  nameEl.addEventListener('input',function(){renderSelector();drawNameNote();});
+  nameEl.addEventListener('search',function(){if(!nameEl.value){renderSelector();drawNameNote();}});
+  nameEl.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      e.preventDefault();
+      var k=nameNext();if(!k)return;
+      sel.push(k);nameEl.value='';
+      selectionChanged();
+    }else if(e.key==='Escape'){
+      e.preventDefault();nameEl.value='';renderSelector();drawNameNote();
+    }else if(e.key==='ArrowDown'){
+      var first=selectorEl.querySelector('.chip:not([hidden])');
+      if(first){e.preventDefault();first.focus();}
+    }
+  });
+
   /* výběr osobností; prázdný výběr je platný stav – osa pak vyzve k novému výběru */
   selectorEl.addEventListener('click',function(e){
     var clr=e.target.closest('.chip-clear'),b=e.target.closest('.chip');
@@ -390,10 +493,9 @@
       if(sel.indexOf(k)>-1)sel=sel.filter(function(x){return x!==k;});
       else sel.push(k);
     }
-    if(flt){flt=null;chip.hidden=true;qEl.value='';}
-    renderSelector();render();
+    selectionChanged();
     /* tlačítko se po vyprázdnění skryje – fokus přejde na první jméno */
-    if(clr)selectorEl.querySelector('.chip').focus();
+    if(clr)selectorEl.querySelector('.chip:not([hidden])').focus();
   });
 
   /* scroll reveal */

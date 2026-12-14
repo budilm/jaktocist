@@ -132,6 +132,31 @@
   .chip-clear .x{font-family:"Archivo",sans-serif;font-weight:800;font-size:14px;line-height:1}
   .chip-clear:hover{border-style:solid;border-color:var(--ink);color:var(--ink)}
   .chip-clear:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  /* .chip má vlastní display, atribut hidden by jinak nezabral */
+  .chip[hidden]{display:none}
+
+  /* ---------- hledání osobnosti (zužuje tlačítka se jmény) ---------- */
+  .namebox{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px}
+  .namefield{position:relative;flex:0 0 260px}
+  .namefield .ico{
+    position:absolute;left:9px;top:50%;transform:translateY(-50%);
+    font-size:14px;color:var(--muted);pointer-events:none;
+  }
+  .namefield input{
+    width:100%;box-sizing:border-box;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);
+    padding:7px 10px 7px 27px;border:1px solid var(--ink);border-radius:0;
+    background:#FBFAF6;-webkit-appearance:none;appearance:none;
+  }
+  .namefield input::placeholder{
+    color:var(--muted);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .namefield input:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .namefield input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .namenote{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--muted);
+  }
+  .namenote.none{color:#9C2B2B}
 
   .profiles:empty{border-top:none}
   .profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--ink)}
@@ -376,6 +401,22 @@
     color:#9C2B2B;flex:0 0 auto;
   }
   .fltnote[hidden]{display:none}
+  /* náhled výsledku před Enterem – informace, ne chyba */
+  .fltnote.pv{color:var(--muted)}
+  /* dotaz vypadá jako jméno – nabídka vybrat osobnost místo hledání tématu */
+  .namehint{
+    display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;flex:0 1 auto;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--muted);
+  }
+  .namehint[hidden]{display:none}
+  .namehint button{
+    display:inline-flex;align-items:center;gap:6px;
+    font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink);background:#FBFAF6;border:1px dashed var(--ink);padding:4px 8px;cursor:pointer;
+  }
+  .namehint button:hover{border-style:solid}
+  .namehint button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .namehint .dot{width:9px;height:9px;border-radius:50%;flex:none}
   /* ztlumení pásu éry při filtru – barvou, nikoli průhledností,
      jinak by podkladem prosvítala páteř osy */
   .timeline.filtered .era{border-color:var(--rule)}
@@ -584,6 +625,8 @@
     .tools{order:0}
     .searchbox{width:100%;margin-left:0;order:-2}
     .fltchip{order:-1;width:100%;justify-content:flex-start}
+    .fltnote,.namehint{order:-1}
+    .namefield{flex:1 1 100%}
     .zoomseg{margin-left:0}
     .zoomseg~.hint{margin-left:0}
     .lanehead{display:none}

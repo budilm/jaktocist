@@ -169,6 +169,14 @@
     <h1 id="titleNames"></h1>
     <p class="lede">Životní dráhy, které vedly na vrchol české politiky – služebním postupem, budováním impéria, nebo silou sociálních sítí. Vyber osobnosti a porovnej jejich cesty rok po roce: dvě dráhy se zobrazí proti sobě, více jich osa srovná v paralelních pruzích.</p>
 
+    <div class="namebox">
+      <span class="namefield">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <input id="nameQ" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Najít osobnost" aria-label="Najít osobnost podle jména nebo funkce" aria-controls="selector">
+      </span>
+      <span class="namenote" id="nameNote" role="status" aria-live="polite"></span>
+    </div>
     <div class="selector" id="selector" role="group" aria-label="Výběr osobností"></div>
     <p class="sel-note" id="selNote">Vyber jednu osobnost pro samostatný životopis, nebo víc pro srovnání – osa se přizpůsobí.</p>
 
@@ -187,10 +195,11 @@
     <div class="searchbox">
       <span class="ico" aria-hidden="true">⌕</span>
       <input id="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder="Filtrovat osu — Enter" aria-label="Hledat v článcích a filtrovat osu">
+             placeholder="Hledat téma na ose — Enter" aria-label="Hledat téma v článcích a filtrovat osu">
     </div>
     <button class="fltchip" id="fltchip" hidden></button>
     <span class="fltnote" id="fltnote" role="status" aria-live="polite" hidden></span>
+    <span class="namehint" id="nameHint" hidden></span>
   </div>
 </div>
 

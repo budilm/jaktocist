@@ -81,9 +81,41 @@ Když kontrola selže, `index.html` se nepřepíše.
 Adresa je na čtyřech místech: `CNAME`, `robots.txt`, `sitemap.xml` a v hlavičce
 `src/index.template.html` (canonical, og:url, og:image, JSON-LD); pak spustit build. Nahradit `jaktocist.cz` novou doménou.
 
-## Vyhledávání jako filtr osy
+## Vyhledávání
 
-Vyhledávací pole v liště legendy nefunguje jako našeptávač, ale **řídí osu**.
+Stránka má dvě oddělená pole, každé na místě, kam jeho úkol patří:
+
+- **Najít osobnost** — nad tlačítky se jmény; vybírá, *koho* osa ukazuje,
+- **Hledat téma na ose** — v liště legendy; filtruje, *které události* osa ukazuje.
+
+Dřív bylo pole jedno a dotaz „Babiš“ nevybral Babiše, ale všechny, o nichž
+se v článcích Babiš zmiňuje. Proto jsou úkoly rozdělené.
+
+### Hledání osobnosti
+
+Pole při psaní skrývá tlačítka jmen, která dotazu neodpovídají; **vybrané osobnosti
+zůstávají vidět vždy**. Každé slovo dotazu musí být začátkem některého slova
+ve jméně nebo ve stručné dráze (`arc`), bez ohledu na diakritiku – „sch“ najde
+Schillerovou, „premiér“ všechny premiéry, „petr“ všechny Petry. Vedle pole je
+počet shod a jméno, které přidá Enter.
+
+- **Enter** přidá do výběru první shodu, která ještě vybraná není, a pole vyprázdní,
+  takže lze hned psát další jméno,
+- **Escape** pole vyprázdní, **šipka dolů** přesune fokus na první viditelné jméno,
+- kliknutí na jméno funguje jako dřív; zúžení pole přitom zůstává.
+
+Změna výběru (tlačítkem, Enterem i nabídkou z lišty) ruší aktivní filtr tématu.
+Hledání osobnosti nepotřebuje index ani údržbu – vyhodnocuje se z `PERSONS`.
+
+### Hledání tématu jako filtr osy
+
+Pole v liště legendy nefunguje jako našeptávač, ale **řídí osu**.
+Už při psaní ukazuje náhled, co Enter udělá („Enter: 12 událostí · 5 osobností“,
+případně „Nic nenalezeno“). Vypadá-li dotaz jako jméno dosud nevybrané osobnosti
+(1–3 slova, každé aspoň 3 znaky, nejvýš tři shody), objeví se vedle i nabídka
+„Osobnost: …“, která ji jedním klepnutím přidá do výběru. Enter přitom dál hledá
+téma – i jméno může být tématem.
+
 Po zadání dotazu a stisku Enter stránka:
 
 1. najde všechny události, v jejichž článku se výraz vyskytuje,
