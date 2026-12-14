@@ -36,6 +36,12 @@
       arc:"politolog → rektor → předseda ODS → premiér",
       sum:"Kariéra akademika: z univerzitních poslucháren přes záchranu ODS až do čela vlády v éře krizí; po porážce v roce 2025 předal úřad i stranu a zůstal řadovým poslancem."
     },
+    grolich:{
+      name:"Jan Grolich",surname:"Grolich",color:"#2E4FD6",
+      born:"* 11. 6. 1984",
+      arc:"právník → starosta Velatic → hejtman → předseda KDU-ČSL a senátor",
+      sum:"Kariéra z obce: deset let byl starostou Velatic, od roku 2020 je hejtmanem Jihomoravského kraje. V roce 2026 převzal vedení KDU-ČSL, vyhrál senátní volby na Vyškovsku a stal se místopředsedou Senátu – hejtmanem přitom zůstává."
+    },
     havlicek:{
       name:"Karel Havlíček",surname:"Havlíček",color:"#94646C",
       born:"* 16. 8. 1969, České Budějovice",
@@ -176,6 +182,11 @@
            domov:"ODS – předsedou 2014–2026.",
            vrchol:"Předseda vlády (2021–2025).",
            kauzy:"Drahota a inflace, bitcoinová kauza resortu spravedlnosti, rozpad koalice s Piráty."},
+    grolich:{rezim:"Narozen 1984; v listopadu 1989 mu bylo pět let.",
+           cesta:"Z obecního úřadu ve Velaticích přes krajské zastupitelstvo do čela kraje (2020); do čela strany a do Senátu se dostal v roce 2026.",
+           domov:"KDU-ČSL – v roce 2010 jako nestraník na její kandidátce, členem nejpozději od roku 2014, předsedou od dubna 2026.",
+           vrchol:"Hejtman Jihomoravského kraje (od 2020), předseda KDU-ČSL a místopředseda Senátu (od 2026).",
+           kauzy:"Předsedal radě Vinařského fondu; po kontrole NKÚ ministr zemědělství v prosinci 2026 podepsal odvolací dekrety členům rady. NKÚ šest členů s neoznámenými vazbami na žadatele nejmenoval, Grolich vlastní střet zájmů odmítá. Kritiku vyvolal i souběh jeho funkcí."},
     havlicek:{rezim:"Narozen 1969; stavební fakultu ČVUT dokončil v roce 1992 a podnikat začal až po revoluci.",
            cesta:"Manažerská a podnikatelská dráha – z vedení průmyslové skupiny a podnikatelské asociace přímo do vlády; do strany vstoupil až jako zvolený poslanec.",
            domov:"ANO – členem od října 2021, od února 2022 prvním místopředsedou hnutí.",
@@ -253,7 +264,7 @@
            kauzy:"Bez vlastních kauz; kritizována je koncentrace neformálního vlivu nevolené osoby."}
   };
   /* abecedně podle příjmení (česká abeceda: Č, Ř, Š, Ž a Ch jsou samostatná písmena) – viz README, Řazení jmen */
-  var ORDER=["babis","bartha","bartos","decroix","fiala","havlicek","klaus","klempir","kupka","macinka","mala","okamurah","okamura","pavel","pekarova","rajchl","rakusan","rehka","schillerova","turek","vachatova","zeman"];
+  var ORDER=["babis","bartha","bartos","decroix","fiala","grolich","havlicek","klaus","klempir","kupka","macinka","mala","okamurah","okamura","pavel","pekarova","rajchl","rakusan","rehka","schillerova","turek","vachatova","zeman"];
   var zoom='detail';
   var sel=["pavel","babis"];
 
@@ -344,6 +355,14 @@
     {id:"f-2021",w:"fiala",y:2021.6,yl:"2021",t:"SPOLU poráží ANO",s:"Koalice SPOLU pod jeho vedením těsně vyhrává volby (27,8 %) a Fiala je jmenován premiérem – kvůli Zemanovu covidu za plexisklem v Lánech."},
     {id:"f-2022",w:"fiala",y:2022.5,yl:"2022–24",t:"Vláda permanentní krize",s:"Ruská invaze, statisíce uprchlíků, energetická krize, rekordní inflace i předsednictví EU. Vláda zastropuje ceny energií a konsoliduje rozpočty – a platí za to popularitou. Od roku 2024 ji provází i kauza kampeličky, v níž měl Fiala nepřiznaný podíl."},
     {id:"f-2025",w:"fiala",y:2025.4,yl:"2025–26",t:"Porážka a předání",s:"SPOLU získává 23,4 % a volby jasně prohrává. Fiala předává vládu Babišovi, po 12 letech končí v čele ODS a zůstává řadovým poslancem; nástupcem je zvolen Martin Kupka."},
+    {id:"q-1984",w:"grolich",y:1984.45,yl:"1984–2009",t:"Z Velatic na práva",s:"Vyrůstá ve Velaticích na Brněnsku. Studuje na Biskupském gymnáziu v Brně a pak práva na Masarykově univerzitě."},
+    {id:"q-2010",w:"grolich",y:2010.8,yl:"2010–2020",t:"Starosta Velatic, advokacie a stand-up",s:"V roce 2010 vede jako nestraník kandidátku lidovců ve Velaticích a stane se starostou; obec povede deset let. Mezitím složí advokátní zkoušky a vystupuje také jako stand-up komik."},
+    {id:"q-2016",w:"grolich",y:2016.77,yl:"2016–2020",t:"Do krajského zastupitelstva",s:"V roce 2016 je zvolen do jihomoravského zastupitelstva, od roku 2018 vede klub lidovců. V krajských volbách 2020 je lídrem KDU-ČSL a voliči mu dají přes dvanáct tisíc preferenčních hlasů."},
+    {id:"q-2020",w:"grolich",y:2020.86,yl:"2020–2024",t:"Hejtmanem jižní Moravy",s:"Volby vyhraje ANO, většinu ale složí koalice lidovců, Pirátů, kandidátky ODS a Starostů. Zastupitelstvo zvolí Grolicha 11. listopadu 2020 hejtmanem; proti nehlasuje nikdo."},
+    {id:"q-2021",w:"grolich",y:2021.48,yl:"Červen 2021",t:"Tornádo na Břeclavsku a Hodonínsku",s:"Sedm měsíců po nástupu zasáhne jih Moravy tornádo; zemře šest lidí. Hejtman řídí krizový štáb a jeho postup veřejně ocení politici koalice i opozice."},
+    {id:"q-2024",w:"grolich",y:2024.72,yl:"2024",t:"Obhajoba v čele kraje",s:"Jako lídr SPOLU vyhraje krajské volby, kandidovat na předsedu lidovců ale tehdy odmítne. 4. listopadu je znovu zvolen hejtmanem, tentokrát 35 hlasy proti 25."},
+    {id:"q-2026",w:"grolich",y:2026.3,yl:"2026",t:"Předseda lidovců a senátor",s:"V dubnu je jako jediný kandidát zvolen předsedou KDU-ČSL, v říjnu vyhraje senátní volby na Vyškovsku už v prvním kole. V listopadu se stane místopředsedou Senátu a hejtmanem zůstává."},
+    {id:"q-202611",w:"grolich",y:2026.87,yl:"Listopad–prosinec 2026",t:"Spor o Vinařský fond",s:"Po kontrole NKÚ oznámí ministr zemědělství Martin Šebestyán (za SPD) záměr odvolat celou radu Vinařského fondu, které Grolich předsedá. Ten vlastní střet zájmů odmítne; v prosinci ministr podepíše odvolací dekrety členům rady."},
     {id:"h-1969",w:"havlicek",y:1969.62,yl:"1969–2001",t:"Narození v Českých Budějovicích",s:"Vystuduje stavební fakultu ČVUT a po revoluci se v obchodu s elektronikou stane ředitelem firmy ElCom. Při práci si doplní titul MBA."},
     {id:"h-2001",w:"havlicek",y:2004.5,yl:"2001–19",t:"Sindat a hlas podnikatelů",s:"Z obchodního ředitele průmyslové skupiny Sindat se stane jejím generálním ředitelem a spolumajitelem. Spoluzakládá Asociaci malých a středních podniků, v letech 2010–2019 ji vede, a v Bioinově zasedá v dozorčí radě."},
     {id:"h-2019",w:"havlicek",y:2019.33,yl:"2019–21",t:"Nestraník v Babišově vládě",s:"Jako nestraník se stane místopředsedou vlády a ministrem průmyslu a obchodu, od ledna 2020 vede i dopravu. Po zveřejnění zjištění o Vrběticích vláda vyloučí ruský Rosatom z tendru na Dukovany."},

@@ -47,6 +47,7 @@
     --babis:#A3660F;
     --turek:#4A6328;
     --fiala:#5B3A6E;
+    --grolich:#2E4FD6;
     --okamura:#7E2231;
     --okamurah:#2A720B;
     --pekarova:#BA343D;
@@ -559,6 +560,7 @@
   .tag.t-babis{color:var(--babis)}
   .tag.t-turek{color:var(--turek)}
   .tag.t-fiala{color:var(--fiala)}
+  .tag.t-grolich{color:var(--grolich)}
   .tag.t-okamura{color:var(--okamura)}
   .tag.t-okamurah{color:var(--okamurah)}
   .tag.t-pekarova{color:var(--pekarova)}
