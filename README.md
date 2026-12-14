@@ -1,7 +1,8 @@
 # Paralelní životy
 
 Interaktivní srovnávací časová osa životních drah dvaadvaceti osobností české politiky.
-Statická stránka bez závislostí a bez build kroku — jeden soubor `index.html`.
+Statická stránka bez závislostí. Zdroj je rozdělený ve složce `src/`, malý skript
+`tools/build.ps1` z něj skládá jediný soubor `index.html`, který GitHub Pages servíruje.
 
 **Živá verze:** https://jaktocist.cz
 
@@ -22,18 +23,49 @@ Statická stránka bez závislostí a bez build kroku — jeden soubor `index.ht
 ## Struktura
 
 ```
-index.html          celá aplikace (HTML + CSS + JS + obsah článků)
-404.html            chybová stránka
-robots.txt          povolení indexace + odkaz na sitemapu
-sitemap.xml         mapa webu
-CNAME               vlastní doména pro GitHub Pages
-favicon.svg         ikona
+src/                     ZDROJ – upravuje se jen tady
+  index.template.html    kostra stránky: hlavička, meta, JSON-LD, nadpis archivu, overlay
+  css/site.css           všechny styly
+  articles/<klic>.html   blok <details class="arch-person"> jedné osoby se všemi jejími články
+  articles/shared.html   průsečíky (v archivu vždy poslední)
+  footer.html            patička včetně protokolu revizí (.ab-log)
+  js/data.js             PERSONS, THEMES, FACTS, ORDER, ERAS, EVENTS
+  js/app.js              vykreslení osy, vyhledávání, článkové okno, PREFIX
+tools/build.ps1          složí index.html ze src/ a zkontroluje data
+docs/workflow.md         postup přidání osobnosti a nasazení
+
+index.html               VÝSTUP BUILDU – nikdy needitovat ručně
+404.html                 chybová stránka
+robots.txt               povolení indexace + odkaz na sitemapu
+sitemap.xml              mapa webu
+CNAME                    vlastní doména pro GitHub Pages
+favicon.svg              ikona
 apple-touch-icon.png
-og-image.png        náhled pro sociální sítě (1200×630)
-fonts/              písma Archivo, IBM Plex Sans a IBM Plex Mono (woff2, znaky
-                    latin a latin-ext) s licencemi OFL – stránka nenačítá nic z cizích serverů
-.nojekyll           vypnutí Jekyllu na GitHub Pages
+og-image.png             náhled pro sociální sítě (1200×630)
+fonts/                   písma Archivo, IBM Plex Sans a IBM Plex Mono (woff2, znaky
+                         latin a latin-ext) s licencemi OFL – stránka nenačítá nic z cizích serverů
+.nojekyll                vypnutí Jekyllu na GitHub Pages
 ```
+
+## Build
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build.ps1          # složí index.html + kontroly
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Check   # jen ověří, že index.html odpovídá src/
+```
+
+Šablona obsahuje řádky `<!-- @include cesta -->`, které build nahradí obsahem
+souboru `src/cesta` bajt po bajtu. Výsledek je tentýž jediný soubor jako dřív, takže
+stránka dál funguje bez JavaScriptu a nenačítá nic dalšího. Před zápisem build ověří:
+
+- každé `id` v `EVENTS` má článek `art-…` v archivu a naopak, žádné `id` dvakrát,
+- barvy osob jsou unikátní, `ORDER` obsahuje všechny osoby a je abecedně podle příjmení
+  (česká kolace),
+- bloky archivu jsou v šabloně ve stejném pořadí jako `ORDER`, průsečíky poslední,
+- každý soubor v `src/articles/` je vložen právě jednou,
+- nadpis archivu uvádí správný počet článků.
+
+Když kontrola selže, `index.html` se nepřepíše.
 
 ## Nasazení na GitHub Pages
 
@@ -47,7 +79,7 @@ fonts/              písma Archivo, IBM Plex Sans a IBM Plex Mono (woff2, znaky
 ## Změna domény
 
 Adresa je na čtyřech místech: `CNAME`, `robots.txt`, `sitemap.xml` a v hlavičce
-`index.html` (canonical, og:url, og:image, JSON-LD). Nahradit `jaktocist.cz` novou doménou.
+`src/index.template.html` (canonical, og:url, og:image, JSON-LD); pak spustit build. Nahradit `jaktocist.cz` novou doménou.
 
 ## Vyhledávání jako filtr osy
 
@@ -85,7 +117,7 @@ Patička je sbalená (`<details class="about">`) a obsahuje čtyři bloky: **Co 
 nikoli obsah. Právní stav jednotlivých kauz do ní **nepatří**: ten je vždy uveden
 přímo u příslušné události, kde má kontext a kde ho čtenář hledá.
 
-**Zápis nové revize** = přidat jeden `<li>` na začátek `.ab-log`:
+**Zápis nové revize** = přidat jeden `<li>` na začátek `.ab-log` v `src/footer.html`:
 
 ```html
 <li><time datetime="2026-11-04">4. 11. 2026</time><span>Popis změny.</span></li>
@@ -109,7 +141,7 @@ neaktualizujte.
 
 ## Datová vrstva
 
-Veškerý obsah je v `<script>` na konci `index.html`:
+Data jsou v `src/js/data.js`, jen `PREFIX` je v `src/js/app.js` u článkového okna:
 
 | struktura | obsah |
 |---|---|
@@ -123,22 +155,26 @@ Veškerý obsah je v `<script>` na konci `index.html`:
 
 ## Přidání další osobnosti
 
-1. `PERSONS` — nový záznam se všemi šesti poli
+1. `PERSONS` (`src/js/data.js`) — nový záznam se všemi šesti poli
 2. `ORDER` — zařadit klíč na místo podle abecedy příjmení (viz Řazení jmen)
 3. `FACTS` — vyplnit všech pět témat ze `THEMES`
 4. `EVENTS` — události s unikátním `id` ve tvaru `<písmeno>-<rok>`
-5. `PREFIX` — namapovat počáteční písmeno id na klíč osoby (jinak se článek otevře
-   se špatnou barvou)
-6. CSS — proměnná `--klic` v `:root` a pravidlo `.tag.t-klic`
-7. Sekce `#archiv` — nový blok `<details class="arch-person" style="--pc:BARVA">` na místo podle abecedy
-   s články, každý jako `<article class="artsrc" id="art-ID">`
+5. `PREFIX` (`src/js/app.js`) — namapovat počáteční písmeno id na klíč osoby (jinak
+   se článek otevře se špatnou barvou)
+6. CSS (`src/css/site.css`) — proměnná `--klic` v `:root` a pravidlo `.tag.t-klic`
+7. Archiv — nový soubor `src/articles/<klic>.html` s blokem
+   `<details class="arch-person" style="--pc:BARVA">` a články, každý jako
+   `<article class="artsrc" id="art-ID">`; do `src/index.template.html` přidat řádek
+   `<!-- @include articles/<klic>.html -->` na místo podle abecedy
 8. Volitelně doplnit osobu do obsazení `w:[…]` u existujících průsečíků
-9. Aktualizovat počty v hlavičce (`description`, `keywords`, JSON-LD), v nadpisu
-   archivu, v README a v `og-image.png`
+   (`src/articles/shared.html` a `EVENTS`)
+9. Aktualizovat počty v hlavičce šablony (`description`, `keywords`, JSON-LD),
+   v nadpisu archivu, v README a v `og-image.png`
+10. Spustit `tools\build.ps1` a opravit vše, co kontroly nahlásí
 
 **Kontrolní pravidlo:** počet `id` v `EVENTS` musí přesně odpovídat počtu
 `<article id="art-…">` v archivu. Barvy osob musí být unikátní. Pořadí osob musí
-odpovídat abecedě příjmení.
+odpovídat abecedě příjmení. To vše build ověřuje sám.
 
 ## Řazení jmen
 
@@ -150,7 +186,8 @@ patří pod S). Na funkci nezáleží. Křestní jméno rozhoduje jen při shod�
 Pořadí určuje pole `ORDER` a z něj se odvozuje výběr jmen, pořadí sloupců na ose,
 srovnávací matice i obsazení průsečíků. Ve stejném pořadí musí být ručně udržované:
 
-- bloky osob v sekci `#archiv` (průsečíky zůstávají jako poslední blok),
+- řádky `@include articles/…` v `src/index.template.html` (průsečíky zůstávají jako
+  poslední blok; build to ověří),
 - jména v `<meta name="keywords">` a v seznamu `about` v JSON-LD,
 - barevné pruhy v `og-image.png`.
 
