@@ -54,6 +54,12 @@
       arc:"učitel → starosta Kolína → předseda STAN → ministr vnitra",
       sum:"Kariéra od obce nahoru: dvacet let učil na gymnáziu a devět let byl starostou, než hnutí Starostů dovedl do vlády. Ministrem vnitra byl v letech 2021–2025, dnes vede STAN v opozici."
     },
+    cerveny:{
+      name:"Igor Červený",surname:"Červený",color:"#C32D5F",
+      born:"* 13. 7. 1984",
+      arc:"projektový manažer na univerzitách → poslanec za Motoristy → ministr životního prostředí",
+      sum:"Do politiky přišel z univerzitního projektového managementu. Do Sněmovny se dostal v roce 2025 z druhého místa středočeské kandidátky Motoristů a v únoru 2026 se stal ministrem životního prostředí místo Filipa Turka, kterého prezident odmítl jmenovat."
+    },
     bartos:{
       name:"Ivan Bartoš",surname:"Bartoš",color:"#3F4FB0",
       born:"* 20. 3. 1980, Jablonec nad Nisou",
@@ -197,6 +203,11 @@
            domov:"STAN – předsedou od roku 2019, opakovaně potvrzen přes devadesát procent hlasů.",
            vrchol:"První místopředseda vlády a ministr vnitra (2021–2025).",
            kauzy:"Kauza Dozimetr, v níž byl obviněn předseda pražské organizace hnutí – sám stíhán nebyl; jmenování Petra Mlejnka do čela rozvědky a komunikace migračního paktu."},
+    cerveny:{rezim:"Narozen 1984; v listopadu 1989 mu bylo pět let.",
+           cesta:"Z projektových a marketingových pozic na univerzitách přes druhé místo středočeské kandidátky Motoristů do Sněmovny (2025); ministrem se stal necelých pět měsíců po volbách, když prezident odmítl jmenovat Filipa Turka.",
+           domov:"Motoristé sobě – členem od roku 2024, později předseda středočeské organizace; podle Hospodářských novin se předtím podílel na kampaních ČSSD a hnutí Přísaha.",
+           vrchol:"Ministr životního prostředí (od února 2026).",
+           kauzy:"Ve vstupním majetkovém oznámení neuvedl dům ve společném jmění manželů; podle svého vyjádření oznámení opravil a zaplatil pokutu 7 500 Kč. Odborné společnosti kritizovaly personální změny a navrhované omezení financování ochrany přírody; na Šumavě se vede spor o postup úřadů a přístup k průzkumným zprávám."},
     bartos:{rezim:"Narozen 1980; režim zažil jako dítě.",
            cesta:"Z IT profese a internetového aktivismu do čela strany, kterou vedl z okraje až do Sněmovny a vlády.",
            domov:"Česká pirátská strana – předsedou v letech 2009–2014 (s krátkou přestávkou v roce 2013) a 2016–2024.",
@@ -264,7 +275,7 @@
            kauzy:"Bez vlastních kauz; kritizována je koncentrace neformálního vlivu nevolené osoby."}
   };
   /* abecedně podle příjmení (česká abeceda: Č, Ř, Š, Ž a Ch jsou samostatná písmena) – viz README, Řazení jmen */
-  var ORDER=["babis","bartha","bartos","decroix","fiala","grolich","havlicek","klaus","klempir","kupka","macinka","mala","okamurah","okamura","pavel","pekarova","rajchl","rakusan","rehka","schillerova","turek","vachatova","zeman"];
+  var ORDER=["babis","bartha","bartos","cerveny","decroix","fiala","grolich","havlicek","klaus","klempir","kupka","macinka","mala","okamurah","okamura","pavel","pekarova","rajchl","rakusan","rehka","schillerova","turek","vachatova","zeman"];
   var zoom='detail';
   var sel=["pavel","babis"];
 
@@ -383,6 +394,15 @@
     {id:"e-2021",w:"bartos",y:2021.8,yl:"2021",t:"Kroužkování a vicepremiér",s:"Koalice se Starosty získá 15,62 procenta, Pirátům ale z jejích 37 mandátů připadnou jen čtyři. V prosinci se Bartoš stává místopředsedou vlády pro digitalizaci a ministrem pro místní rozvoj."},
     {id:"e-2024",w:"bartos",y:2024.55,yl:"2023–24",t:"Digitalizace, která ho stála křeslo",s:"Digitální stavební řízení spuštěné v červenci 2024 nefunguje podle plánu a premiér mu dává termíny na nápravu. Po neúspěchu v krajských volbách rezignuje na předsednictví strany; 30. září je z vlády odvolán."},
     {id:"e-2025",w:"bartos",y:2025.82,yl:"2024–26",t:"Z vicepremiéra opozičním poslancem",s:"Stranu v listopadu 2024 převezme Zdeněk Hřib. Ve volbách 2025 Bartoš obhájí mandát ve středních Čechách a stane se místopředsedou pirátského klubu; v lednu 2026 mu útočník poškodí sekerou poslaneckou kancelář."},
+    {id:"w-1984",w:"cerveny",y:1984.53,yl:"1984–2015",t:"Brněnské začátky",s:"Narodí se v roce 1984 a chodí do školy v Brně. Při studiu střední školy pracuje jako scenárista na částečný úvazek, poté v brněnském Rádiu Krokodýl."},
+    {id:"w-2015",w:"cerveny",y:2015.7,yl:"2015–2024",t:"Univerzitní projekty a studium při práci",s:"Vede rozvojové projekty na ČVUT a na Pedagogické fakultě UK, mimo jiné o udržitelnosti a plýtvání jídlem. Při práci vystuduje informační studia; magisterskou práci obhájí v září 2024."},
+    {id:"w-2025",w:"cerveny",y:2025.76,yl:"2024–2025",t:"Z kampaně do Sněmovny",s:"Po evropských volbách 2024 vstoupí k Motoristům, kterým předtím pomáhal s marketingem, a stane se předsedou středočeské organizace. V říjnu 2025 je zvolen poslancem z druhého místa kandidátky za Filipem Turkem."},
+    {id:"w-2026",w:"cerveny",y:2026.14,yl:"Únor 2026",t:"Ministrem místo Turka",s:"Prezident Pavel odmítne jmenovat Filipa Turka, Motoristé proto 16. února navrhnou Červeného. Ministrem životního prostředí je jmenován 23. února 2026; Turek zůstává vládním zmocněncem pro klima."},
+    {id:"w-202603",w:"cerveny",y:2026.19,yl:"Březen–červen 2026",t:"Krkonoše a nová struktura úřadu",s:"Po dohodě s ministrem končí ředitel Krkonošského národního parku Robin Böhnisch; důvody nikdo nesdělí. Ministerstvo ruší desítky míst a zřizuje oddělení pro klima a Green Deal."},
+    {id:"w-202604",w:"cerveny",y:2026.25,yl:"Duben–červen 2026",t:"Dům v majetkovém oznámení",s:"MF Dnes upozorní, že ve vstupním oznámení neuvedl rodinný dům ve společném jmění manželů. Ministr uzná chybu v rozhodném datu; v červnu oznámí, že údaj opravil a zaplatil pokutu 7 500 korun."},
+    {id:"w-202605",w:"cerveny",y:2026.41,yl:"Březen–září 2026",t:"Půjčky místo dotací",s:"U běžných domácností přechází podpora renovací na bezúročné úvěry, na komplexní renovaci rodinného domu až dva miliony korun; zranitelným domácnostem zůstávají přímé dotace. Od 25. června fond přijímá žádosti, o úvěrech rozhodují banky a stavební spořitelny."},
+    {id:"w-202609",w:"cerveny",y:2026.69,yl:"Září–listopad 2026",t:"Sudy na Šumavě",s:"Ministr oznámí ekologickou zátěž v bývalém vojenském prostoru v Národním parku Šumava a podá trestní oznámení. Armáda území zabezpečí; spor s předchůdcem o to, kdo o problému věděl, i o zveřejnění průzkumných zpráv pokračuje."},
+    {id:"w-202611",w:"cerveny",y:2026.89,yl:"Listopad–prosinec 2026",t:"Spor s vědci a odvolání v ústavu",s:"Devět odborných společností si stěžuje premiérovi na vedení ministerstva. Ministr odvolá ředitele Výzkumného ústavu pro krajinu kvůli podezření na porušení pravidel při zakázkách; část zaměstnanců se ředitele zastane."},
     {id:"s-202409",w:["fiala","rakusan","bartos"],y:2024.73,yl:"Září 2024",t:"Odvolání vicepremiéra, konec pětikoalice",s:"Premiér Fiala 24. září oznámí, že navrhne odvolat Ivana Bartoše kvůli digitalizaci stavebního řízení. Piráti v hlasování členů odejdou z vlády, STAN Víta Rakušana v ní zůstane."},
     {id:"s-202603",w:["rajchl","rakusan"],y:2026.23,yl:"Březen–červen 2026",t:"Vyšetřovací komise k Dozimetru",s:"Sněmovní většina zřídí komisi ke kauze Dozimetr; do jejího čela usedne Jindřich Rajchl a mezi možné svědky zařadí i Víta Rakušana."},
     {id:"o-1972",w:"okamura",y:1972,yl:"1972",t:"Narození v Tokiu",s:"Syn japonského otce a moravské matky vyrůstá mezi Tokiem a Československem; část dětství stráví v dětském domově. Zkušenost outsidera ho formuje na obou stranách světa."},

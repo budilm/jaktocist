@@ -65,6 +65,7 @@
     --vachatova:#0F7C8C;
     --rakusan:#8E2E6B;
     --bartos:#3F4FB0;
+    --cerveny:#C32D5F;
     --havlicek:#94646C;
     --shared-grad:linear-gradient(90deg,var(--pavel),var(--babis));
     --maxw:1060px;
@@ -578,6 +579,7 @@
   .tag.t-vachatova{color:var(--vachatova)}
   .tag.t-rakusan{color:var(--rakusan)}
   .tag.t-bartos{color:var(--bartos)}
+  .tag.t-cerveny{color:var(--cerveny)}
   .tag.t-havlicek{color:var(--havlicek)}
   .tag.t-shared{
     background:var(--shared-grad);

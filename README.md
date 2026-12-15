@@ -1,6 +1,6 @@
 # Paralelní životy
 
-Interaktivní srovnávací časová osa životních drah třiadvaceti osobností české politiky.
+Interaktivní srovnávací časová osa životních drah čtyřiadvaceti osobností české politiky.
 Statická stránka bez závislostí. Zdroj je rozdělený ve složce `src/`, malý skript
 `tools/build.ps1` z něj skládá jediný soubor `index.html`, který GitHub Pages servíruje.
 
@@ -13,7 +13,7 @@ Statická stránka bez závislostí. Zdroj je rozdělený ve složce `src/`, mal
 - paralelní sloupce zůstávají zachovány při libovolném počtu osob; sloupec nikdy
   neklesne pod čitelnou šířku a při velkém počtu se osa posouvá vodorovně
 - centrální chronologická osa s ročníky, po stranách dráhy vybraných osob
-- ke každé ze 186 událostí rozklikávací článek (celkem 186 článků)
+- ke každé ze 195 událostí rozklikávací článek (celkem 195 článků)
 - průsečíky — události s pevným obsazením, kde se dráhy protínají
 - srovnávací matice profilů v pěti tématech
 - přepínač Detail / Přehled

@@ -519,7 +519,7 @@
   var box=document.getElementById('articleBox');
   var content=document.getElementById('articleContent');
   var closeBtn=document.getElementById('closeBtn');
-  var PREFIX={q:'grolich',p:'pavel',b:'babis',t:'turek',f:'fiala',o:'okamura',m:'macinka',d:'decroix',k:'klempir',u:'bartha',z:'zeman',r:'rehka',j:'rajchl',a:'schillerova',v:'klaus',l:'mala',n:'vachatova',i:'rakusan',e:'bartos',h:'havlicek',y:'okamurah',g:'pekarova',c:'kupka'};
+  var PREFIX={w:'cerveny',q:'grolich',p:'pavel',b:'babis',t:'turek',f:'fiala',o:'okamura',m:'macinka',d:'decroix',k:'klempir',u:'bartha',z:'zeman',r:'rehka',j:'rajchl',a:'schillerova',v:'klaus',l:'mala',n:'vachatova',i:'rakusan',e:'bartos',h:'havlicek',y:'okamurah',g:'pekarova',c:'kupka'};
 
   function openArticle(id){
     var src=document.getElementById('art-'+id);
